@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个税计算器 - 2025年个人所得税在线计算 | 工资税后收入计算</title>
+<meta name="description" content="免费在线个税计算器，支持2025年最新个人所得税税率。输入税前工资、五险一金、专项附加扣除，立即算出每月应缴个税和税后到手收入。支持累计预扣法计算。">
+<meta name="keywords" content="个税计算器,个人所得税计算器,工资计算器,税后收入,五险一金,累计预扣法,2025个税,个税税率,专项附加扣除">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+.topnav{background:#1a2332;padding:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.topnav .container{display:flex;gap:8px;flex-wrap:wrap;max-width:680px;margin:0 auto;padding:0 16px}
+.topnav a{color:#a0aec0;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:14px;transition:all .2s}
+.topnav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.topnav a.active{background:#2563eb;color:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1a1a2e;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1a4a3c 0%,#2d8a6f 100%);color:#fff;padding:28px 0 24px;text-align:center}
+header h1{font-size:22px;font-weight:600;margin-bottom:6px}
+header p{font-size:13px;opacity:.85}
+.calc-card{background:#fff;border-radius:12px;padding:24px 20px;margin:-16px 0 16px;box-shadow:0 2px 12px rgba(0,0,0,.06);position:relative;z-index:1}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:14px;font-weight:500;color:#333;margin-bottom:8px}
+.form-group label .hint{font-size:12px;color:#999;font-weight:400;margin-left:6px}
+.form-group input,.form-group select{width:100%;height:46px;border:1.5px solid #e0e0e6;border-radius:8px;padding:0 14px;font-size:16px;color:#1a1a2e;background:#fafafb;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#2d8a6f;background:#fff}
+.form-group .unit{position:absolute;right:14px;top:38px;font-size:13px;color:#999}
+.checkbox-group{display:flex;flex-wrap:wrap;gap:10px}
+.checkbox-item{display:flex;align-items:center;gap:6px;background:#f5f7f5;border:1px solid #e0e0e6;border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer;transition:all .2s}
+.checkbox-item.active{background:#e1f5ee;border-color:#2d8a6f;color:#0f6e56;font-weight:500}
+.checkbox-item input{width:16px;height:16px;accent-color:#2d8a6f}
+.deduction-item{display:none;margin-top:8px}
+.deduction-item.show{display:block}
+.deduction-item select{height:40px;font-size:14px}
+.btn-calc{width:100%;height:50px;background:linear-gradient(135deg,#1a4a3c,#2d8a6f);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-top:4px}
+.btn-calc:hover{opacity:.9}
+.result-card{background:#fff;border-radius:12px;padding:24px 20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.result-highlight{background:linear-gradient(135deg,#e1f5ee,#c0dd97);border-radius:12px;padding:20px;text-align:center;margin-bottom:16px}
+.result-highlight .label{font-size:13px;color:#27500a;margin-bottom:4px}
+.result-highlight .amount{font-size:32px;font-weight:700;color:#173404}
+.result-highlight .amount .unit{font-size:16px;font-weight:500}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.result-item{background:#f9fafb;border-radius:8px;padding:14px;text-align:center}
+.result-item .label{font-size:12px;color:#888;margin-bottom:4px}
+.result-item .value{font-size:18px;font-weight:600;color:#1a1a2e}
+.result-item .value.red{color:#c0392b}
+.result-item .value.green{color:#173404}
+.detail-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.detail-table th{background:#f0f2f5;padding:8px;text-align:left;font-weight:500;color:#666;border-bottom:2px solid #e0e0e6}
+.detail-table td{padding:8px;border-bottom:1px solid #f0f0f0}
+.detail-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+.detail-table .total-row{font-weight:600;background:#f9fafb}
+.section-title{font-size:16px;font-weight:600;color:#1a3a5c;margin:20px 0 10px;padding-left:10px;border-left:4px solid #2d8a6f}
+.seo-content{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,0,0,.06);font-size:14px;color:#333;line-height:1.8}
+.seo-content h3{font-size:15px;font-weight:600;color:#1a3a5c;margin:16px 0 8px}
+.seo-content h3:first-child{margin-top:0}
+.seo-content p{margin-bottom:10px}
+.seo-content ul{padding-left:20px;margin-bottom:10px}
+.seo-content li{margin-bottom:4px}
+.faq-item{border-bottom:1px solid #f0f0f0;padding:12px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-item .q{font-weight:600;color:#1a3a5c;margin-bottom:6px;font-size:14px}
+.faq-item .a{font-size:13px;color:#555;line-height:1.7}
+.tax-rate-table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+.tax-rate-table th{background:#1a4a3c;color:#fff;padding:6px 8px;text-align:left}
+.tax-rate-table td{border:1px solid #e0e0e6;padding:6px 8px}
+.tax-rate-table tr:nth-child(even){background:#f9fafb}
+.disclaimer{background:#fff8e6;border-radius:8px;padding:12px 16px;font-size:12px;color:#996600;margin-bottom:16px}
+.ad-slot{background:#f0f2f5;border:1px dashed #ccc;border-radius:8px;padding:16px;text-align:center;color:#999;font-size:13px;margin:16px 0}
+footer{padding:24px 0 12px;text-align:center;color:#999;font-size:12px;line-height:1.8}
+footer a{color:#999;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+<div class="container">
+<a href="index.html">🏠 房贷计算器</a>
+<a href="tax-calculator.html" class="active">💰 个税计算器</a>
+</div>
+</nav>
+
+<header>
+<h1>个税计算器 2025</h1>
+<p>输入工资信息，立即算出每月个税和到手收入</p>
+</header>
+
+<div class="container">
+
+<div class="calc-card">
+<div class="form-group">
+<label>税前月薪 <span class="hint">每月税前工资</span></label>
+<input type="number" id="salary" value="15000" placeholder="如 15000">
+</div>
+
+<div class="form-group">
+<label>五险一金个人缴纳 <span class="hint">每月从工资扣除的部分</span></label>
+<input type="number" id="insurance" value="2625" placeholder="如 2625">
+<div style="font-size:12px;color:#999;margin-top:4px">通常为税前工资的17%-23%（养老8%+医疗2%+失业0.5%+公积金6%-12%）</div>
+</div>
+
+<div class="form-group">
+<label>专项附加扣除 <span class="hint">符合条件的项目打勾</span></label>
+<div class="checkbox-group" id="deductionCheckboxes">
+<label class="checkbox-item"><input type="checkbox" value="children" onchange="toggleDeduction(this)"> 子女教育</label>
+<label class="checkbox-item"><input type="checkbox" value="housing" onchange="toggleDeduction(this)"> 住房贷款利息</label>
+<label class="checkbox-item"><input type="checkbox" value="rent" onchange="toggleDeduction(this)"> 住房租金</label>
+<label class="checkbox-item"><input type="checkbox" value="elderly" onchange="toggleDeduction(this)"> 赡养老人</label>
+<label class="checkbox-item"><input type="checkbox" value="continue" onchange="toggleDeduction(this)"> 继续教育</label>
+<label class="checkbox-item"><input type="checkbox" value="baby" onchange="toggleDeduction(this)"> 3岁以下婴幼儿</label>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-children">
+<div class="form-group" style="margin-bottom:0">
+<label>子女教育扣除 <span class="hint">每个子女2000元/月</span></label>
+<select id="childrenCount">
+<option value="2000">1个子女（2000元/月）</option>
+<option value="4000">2个子女（4000元/月）</option>
+<option value="6000">3个子女（6000元/月）</option>
+</select>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-housing">
+<div class="form-group" style="margin-bottom:0">
+<label>住房贷款利息 <span class="hint">1000元/月</span></label>
+<select id="housingAmount">
+<option value="1000">1000元/月（首套房贷款）</option>
+<option value="0">不扣除</option>
+</select>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-rent">
+<div class="form-group" style="margin-bottom:0">
+<label>住房租金 <span class="hint">按城市级别</span></label>
+<select id="rentAmount">
+<option value="1500">直辖市/省会（1500元/月）</option>
+<option value="1100">人口超100万城市（1100元/月）</option>
+<option value="800">其他城市（800元/月）</option>
+</select>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-elderly">
+<div class="form-group" style="margin-bottom:0">
+<label>赡养老人 <span class="hint">独生子女3000，非独生分摊</span></label>
+<select id="elderlyAmount">
+<option value="3000">独生子女（3000元/月）</option>
+<option value="1500">非独生子女（1500元/月）</option>
+<option value="1000">非独生子女（1000元/月）</option>
+</select>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-continue">
+<div class="form-group" style="margin-bottom:0">
+<label>继续教育 <span class="hint">400元/月</span></label>
+<select id="continueAmount">
+<option value="400">学历继续教育（400元/月）</option>
+<option value="3600">职业资格取证（3600元/年，折合300元/月）</option>
+</select>
+</div>
+</div>
+
+<div class="deduction-item" id="ded-baby">
+<div class="form-group" style="margin-bottom:0">
+<label>3岁以下婴幼儿照护 <span class="hint">每个2000元/月</span></label>
+<select id="babyCount">
+<option value="2000">1个婴幼儿（2000元/月）</option>
+<option value="4000">2个婴幼儿（4000元/月）</option>
+</select>
+</div>
+</div>
+
+<div class="form-group" style="margin-bottom:0">
+<label>其他扣除 <span class="hint">企业年金/商业健康险等，没有填0</span></label>
+<input type="number" id="otherDeduction" value="0" placeholder="0">
+</div>
+</div>
+
+<button class="btn-calc" onclick="calculate()">立即计算</button>
+
+<div id="result" style="display:none;margin-top:16px">
+
+<div class="result-card">
+<div class="result-highlight">
+<div class="label">每月税后到手收入</div>
+<div class="amount" id="netIncome">0<span class="unit"> 元</span></div>
+</div>
+
+<div class="result-grid">
+<div class="result-item">
+<div class="label">税前月薪</div>
+<div class="value" id="showSalary">0 元</div>
+</div>
+<div class="result-item">
+<div class="label">五险一金</div>
+<div class="value red" id="showInsurance">-0 元</div>
+</div>
+<div class="result-item">
+<div class="label">专项附加扣除</div>
+<div class="value green" id="showDeduction">0 元</div>
+</div>
+<div class="result-item">
+<div class="label">每月应缴个税</div>
+<div class="value red" id="showTax">-0 元</div>
+</div>
+</div>
+
+<div class="section-title">全年12个月个税明细（累计预扣法）</div>
+<table class="detail-table" id="monthlyTable">
+<tr><th>月份</th><th>累计税前</th><th>累计扣除</th><th>累计应纳税额</th><th>当月个税</th><th>当月到手</th></tr>
+</table>
+</div>
+
+<div class="result-card">
+<div class="section-title">年度汇总</div>
+<table class="detail-table">
+<tr><td>全年税前总收入</td><td class="num" id="yearSalary">0 元</td></tr>
+<tr><td>全年五险一金</td><td class="num" id="yearInsurance">0 元</td></tr>
+<tr><td>全年专项附加扣除</td><td class="num" id="yearDeduction">0 元</td></tr>
+<tr class="total-row"><td>全年应缴个税</td><td class="num" id="yearTax">0 元</td></tr>
+<tr class="total-row"><td>全年税后总收入</td><td class="num" id="yearNet">0 元</td></tr>
+</table>
+</div>
+
+</div>
+
+<div class="disclaimer">
+本计算结果基于2025年个人所得税法及累计预扣预缴方法计算，仅供参考。实际应缴税额以单位代扣代缴和税务部门核定为准。起征点为5000元/月（60000元/年）。
+</div>
+
+<div class="ad-slot">广告位（顶部横幅）</div>
+
+<div class="section-title">2025年个人所得税税率表</div>
+<div class="seo-content">
+<h3>综合所得月度税率表（累计预扣法适用）</h3>
+<table class="tax-rate-table">
+<tr><th>累计预扣预缴应纳税所得额</th><th>税率</th><th>速算扣除数</th></tr>
+<tr><td>不超过36,000元</td><td>3%</td><td>0</td></tr>
+<tr><td>36,000-144,000元</td><td>10%</td><td>2,520</td></tr>
+<tr><td>144,000-300,000元</td><td>20%</td><td>16,920</td></tr>
+<tr><td>300,000-420,000元</td><td>25%</td><td>31,920</td></tr>
+<tr><td>420,000-660,000元</td><td>30%</td><td>52,920</td></tr>
+<tr><td>660,000-960,000元</td><td>35%</td><td>85,920</td></tr>
+<tr><td>超过960,000元</td><td>45%</td><td>181,920</td></tr>
+</table>
+<p>注：上表为年度累计预扣预缴税率表。每月计算时，将累计应纳税所得额对应上述税率，减去速算扣除数和已预扣预缴税额，即为当月应扣缴税额。</p>
+</div>
+
+<div class="section-title">个税计算常见问题</div>
+<div class="seo-content">
+<div class="faq-item">
+<div class="q">个人所得税起征点是多少？</div>
+<div class="a">2025年个人所得税起征点（基本减除费用）为5000元/月，即60000元/年。月收入不超过5000元（扣除五险一金后）无需缴纳个人所得税。</div>
+</div>
+<div class="faq-item">
+<div class="q">什么是累计预扣法？</div>
+<div class="a">累计预扣法是2019年个税改革后采用的工资薪金所得税款预扣预缴方法。每月将本年此前各月的累计收入减去累计扣除，按年度税率表计算累计应纳税额，再减去此前已预扣的税额，得出当月应扣缴的税额。这种方法使得全年税负与年度汇算清缴结果一致，避免年终补退税。</div>
+</div>
+<div class="faq-item">
+<div class="q">为什么我的个税越交越多？</div>
+<div class="a">因为累计预扣法的特性，随着月份推移，累计应纳税所得额增加，可能跨入更高税率档次，导致后几个月的预扣税率高于前几个月。但全年总税额是固定的，只是各月之间分布不均匀。</div>
+</div>
+<div class="faq-item">
+<div class="q">专项附加扣除有哪些？标准是多少？</div>
+<div class="a">2025年专项附加扣除包括：子女教育（每个子女2000元/月）、3岁以下婴幼儿照护（每个2000元/月）、继续教育（400元/月或3600元/年）、住房贷款利息（1000元/月）、住房租金（800-1500元/月）、赡养老人（独生子女3000元/月，非独生子女分摊）、大病医疗（超过15000元部分据实扣除，80000元/年限额）。</div>
+</div>
+<div class="faq-item">
+<div class="q">住房贷款利息和住房租金能同时扣除吗？</div>
+<div class="a">不能。住房贷款利息和住房租金只能二选一扣除。如果你有房贷且正在还贷，选择住房贷款利息扣除（1000元/月）；如果你在租房没有房贷，选择住房租金扣除。</div>
+</div>
+<div class="faq-item">
+<div class="q">五险一金个人缴纳部分是多少？</div>
+<div class="a">五险一金个人缴纳比例通常为税前工资的17%-23%：养老保险8%、医疗保险2%、失业保险0.5%、住房公积金5%-12%（单位选择）。具体比例因城市和单位而异，可查看工资条上的明细。</div>
+</div>
+</div>
+
+<div class="section-title">个税计算方法详解</div>
+<div class="seo-content">
+<h3>个税怎么算？计算公式</h3>
+<p><strong>当月应纳税所得额</strong> = 税前工资 - 五险一金（个人部分） - 5000（起征点） - 专项附加扣除 - 其他扣除</p>
+<p><strong>当月应缴个税</strong> = 当月应纳税所得额 x 适用税率 - 速算扣除数</p>
+<p>以上是简化公式，实际工资薪金采用累计预扣法计算，每月的预扣税额可能不同。</p>
+
+<h3>累计预扣法计算步骤</h3>
+<ul>
+<li>1. 计算累计收入：截至当月，本年各月税前工资之和</li>
+<li>2. 计算累计扣除：5000 x 当月月份 + 累计五险一金 + 累计专项附加扣除 + 累计其他扣除</li>
+<li>3. 计算累计应纳税所得额：累计收入 - 累计扣除</li>
+<li>4. 计算累计应预扣税额：累计应纳税所得额 x 税率 - 速算扣除数</li>
+<li>5. 当月应预扣税额：累计应预扣税额 - 之前各月已预扣税额合计</li>
+<li>6. 当月到手收入：税前工资 - 五险一金 - 当月应预扣税额</li>
+</ul>
+
+<h3>如何减少个税？</h3>
+<ul>
+<li><strong>用好专项附加扣除</strong>：有房贷的填报住房贷款利息，有孩子的填报子女教育，赡养老人也要填报</li>
+<li><strong>关注政策更新</strong>：2023年起子女教育、婴幼儿照护标准已提高至每个2000元/月，赡养老人提高至3000元/月</li>
+<li><strong>合理利用年终奖</strong>：年终奖可选择单独计税或并入综合所得，根据实际情况选择更优惠的方式</li>
+<li><strong>个人养老金</strong>：每年缴纳个人养老金最高12000元可在税前扣除</li>
+</ul>
+</div>
+
+<div class="ad-slot">广告位（底部横幅）</div>
+
+<footer>
+<p>个税计算器 2025 &copy; | 本站计算结果仅供参考</p>
+<p>数据基于现行个人所得税法计算，实际以税务部门核定为准</p>
+<p style="margin-top:8px"><a href="https://beian.miit.gov.cn" target="_blank" style="color:#999;">你的备案号</a></p>
+</footer>
+
+</div>
+
+<script>
+function toggleDeduction(checkbox){
+  var map = {
+    children: 'ded-children',
+    housing: 'ded-housing',
+    rent: 'ded-rent',
+    elderly: 'ded-elderly',
+    continue: 'ded-continue',
+    baby: 'ded-baby'
+  };
+  var el = document.getElementById(map[checkbox.value]);
+  if(checkbox.checked){
+    el.classList.add('show');
+    checkbox.parentElement.classList.add('active');
+  }else{
+    el.classList.remove('show');
+    checkbox.parentElement.classList.remove('active');
+  }
+  if(checkbox.value === 'housing' && checkbox.checked){
+    var rentCb = document.querySelector('input[value="rent"]');
+    if(rentCb.checked){ rentCb.click(); }
+  }
+  if(checkbox.value === 'rent' && checkbox.checked){
+    var housingCb = document.querySelector('input[value="housing"]');
+    if(housingCb.checked){ housingCb.click(); }
+  }
+}
+
+var taxBrackets = [
+  {limit: 36000, rate: 0.03, deduction: 0},
+  {limit: 144000, rate: 0.10, deduction: 2520},
+  {limit: 300000, rate: 0.20, deduction: 16920},
+  {limit: 420000, rate: 0.25, deduction: 31920},
+  {limit: 660000, rate: 0.30, deduction: 52920},
+  {limit: 960000, rate: 0.35, deduction: 85920},
+  {limit: Infinity, rate: 0.45, deduction: 181920}
+];
+
+function getTax(taxableIncome){
+  if(taxableIncome <= 0) return 0;
+  for(var i = 0; i < taxBrackets.length; i++){
+    if(taxableIncome <= taxBrackets[i].limit){
+      return taxableIncome * taxBrackets[i].rate - taxBrackets[i].deduction;
+    }
+  }
+  return 0;
+}
+
+function fmt(n){
+  return Math.round(n).toLocaleString('zh-CN');
+}
+
+function calculate(){
+  var salary = parseFloat(document.getElementById('salary').value) || 0;
+  var insurance = parseFloat(document.getElementById('insurance').value) || 0;
+  var otherDed = parseFloat(document.getElementById('otherDeduction').value) || 0;
+
+  var specialDed = 0;
+  var cbs = document.querySelectorAll('#deductionCheckboxes input:checked');
+  cbs.forEach(function(cb){
+    var map = {
+      children: 'childrenCount',
+      housing: 'housingAmount',
+      rent: 'rentAmount',
+      elderly: 'elderlyAmount',
+      continue: 'continueAmount',
+      baby: 'babyCount'
+    };
+    var sel = document.getElementById(map[cb.value]);
+    if(sel) specialDed += parseFloat(sel.value) || 0;
+  });
+
+  var threshold = 5000;
+  var monthlyDeduction = threshold + insurance + specialDed + otherDed;
+  var monthlyTaxable = salary - monthlyDeduction;
+
+  var cumulativeIncome = 0;
+  var cumulativeDeduction = 0;
+  var cumulativeTaxPaid = 0;
+  var monthlyData = [];
+  var yearTax = 0;
+  var yearNet = 0;
+
+  for(var m = 1; m <= 12; m++){
+    cumulativeIncome += salary;
+    cumulativeDeduction += monthlyDeduction;
+    var cumulativeTaxable = cumulativeIncome - cumulativeDeduction;
+    if(cumulativeTaxable < 0) cumulativeTaxable = 0;
+    var cumulativeTax = getTax(cumulativeTaxable);
+    var monthTax = cumulativeTax - cumulativeTaxPaid;
+    if(monthTax < 0) monthTax = 0;
+    cumulativeTaxPaid = cumulativeTax;
+    var monthNet = salary - insurance - monthTax;
+    yearTax += monthTax;
+    yearNet += monthNet;
+    monthlyData.push({
+      month: m,
+      cumIncome: cumulativeIncome,
+      cumDeduction: cumulativeDeduction,
+      cumTaxable: cumulativeTaxable,
+      tax: monthTax,
+      net: monthNet
+    });
+  }
+
+  var firstMonthTax = monthlyData[0].tax;
+  var firstMonthNet = monthlyData[0].net;
+
+  document.getElementById('netIncome').innerHTML = fmt(firstMonthNet) + '<span class="unit"> 元</span>';
+  document.getElementById('showSalary').textContent = fmt(salary) + ' 元';
+  document.getElementById('showInsurance').textContent = '-' + fmt(insurance) + ' 元';
+  document.getElementById('showDeduction').textContent = fmt(specialDed) + ' 元';
+  document.getElementById('showTax').textContent = '-' + fmt(firstMonthTax) + ' 元';
+
+  var table = document.getElementById('monthlyTable');
+  table.innerHTML = '<tr><th>月份</th><th>累计税前</th><th>累计扣除</th><th>累计应纳税额</th><th>当月个税</th><th>当月到手</th></tr>';
+  monthlyData.forEach(function(d){
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + d.month + '月</td>' +
+      '<td class="num">' + fmt(d.cumIncome) + '</td>' +
+      '<td class="num">' + fmt(d.cumDeduction) + '</td>' +
+      '<td class="num">' + fmt(d.cumTaxable) + '</td>' +
+      '<td class="num">' + fmt(d.tax) + '</td>' +
+      '<td class="num">' + fmt(d.net) + '</td>';
+    table.appendChild(tr);
+  });
+
+  document.getElementById('yearSalary').textContent = fmt(salary * 12) + ' 元';
+  document.getElementById('yearInsurance').textContent = fmt(insurance * 12) + ' 元';
+  document.getElementById('yearDeduction').textContent = fmt(specialDed * 12) + ' 元';
+  document.getElementById('yearTax').textContent = fmt(yearTax) + ' 元';
+  document.getElementById('yearNet').textContent = fmt(yearNet) + ' 元';
+
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+
+calculate();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提前还贷计算器 - 房贷提前还款能省多少利息？在线计算</title>
+<meta name="description" content="免费在线提前还贷计算器，支持等额本息、等额本金两种还款方式。输入贷款金额、利率、已还月数和提前还款金额，立即算出能省多少利息、缩短多少年限。">
+<meta name="keywords" content="提前还贷计算器,房贷提前还款,提前还款省利息,等额本息计算,等额本金计算,房贷计算器">
+
+<!-- ====== Google AdSense 验证代码放这里 ====== -->
+<!-- 申请 AdSense 后，把 Google 给你的代码粘贴到这里替换下面这段注释 -->
+<!-- 示例：
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<!-- ====== AdSense 验证代码结束 ====== -->
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+.topnav{background:#1a2332;padding:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.15);position:sticky;top:0;z-index:100}
+.topnav .container{display:flex;gap:8px;flex-wrap:wrap}
+.topnav a{color:#a0aec0;text-decoration:none;padding:6px 14px;border-radius:6px;font-size:14px;transition:all .2s}
+.topnav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.topnav a.active{background:#2563eb;color:#fff}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1a1a2e;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:680px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#1a3a5c 0%,#2d5a87 100%);color:#fff;padding:28px 0 24px;text-align:center}
+header h1{font-size:22px;font-weight:600;margin-bottom:6px}
+header p{font-size:13px;opacity:.85}
+.calc-card{background:#fff;border-radius:12px;padding:24px 20px;margin:-16px 0 16px;box-shadow:0 2px 12px rgba(0,0,0,.06);position:relative;z-index:1}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:14px;font-weight:500;color:#333;margin-bottom:8px}
+.form-group label .hint{font-size:12px;color:#999;font-weight:400;margin-left:6px}
+.form-group input,.form-group select{width:100%;height:46px;border:1.5px solid #e0e0e6;border-radius:8px;padding:0 14px;font-size:16px;color:#1a1a2e;background:#fafafb;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:#2d5a87;background:#fff}
+.form-group select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.rate-presets{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.rate-presets button{flex:1;min-width:70px;height:32px;border:1px solid #e0e0e6;border-radius:6px;background:#fff;color:#666;font-size:12px;cursor:pointer;transition:all .15s}
+.rate-presets button:hover,.rate-presets button.active{border-color:#2d5a87;color:#2d5a87;background:#eef4fa}
+.radio-group{display:flex;gap:0;border:1.5px solid #e0e0e6;border-radius:8px;overflow:hidden}
+.radio-group label{flex:1;text-align:center;padding:12px 0;font-size:14px;cursor:pointer;transition:all .15s;border-right:1.5px solid #e0e0e6;font-weight:400;margin:0}
+.radio-group label:last-child{border-right:none}
+.radio-group input{display:none}
+.radio-group input:checked+span{color:#fff}
+.radio-group label:has(input:checked){background:#2d5a87;color:#fff}
+.btn-calc{width:100%;height:50px;border:none;border-radius:8px;background:linear-gradient(135deg,#d85a30 0%,#e27045 100%);color:#fff;font-size:17px;font-weight:600;cursor:pointer;transition:opacity .2s;letter-spacing:2px}
+.btn-calc:hover{opacity:.92}
+.btn-calc:active{transform:scale(.99)}
+.ad-slot{background:#f0f1f3;border:1px dashed #d0d1d3;border-radius:8px;padding:20px;text-align:center;color:#aaa;font-size:12px;margin:16px 0}
+.results{display:none}
+.result-highlight{background:linear-gradient(135deg,#0f6e56 0%,#1d9e75 100%);color:#fff;border-radius:12px;padding:24px 20px;text-align:center;margin-bottom:16px}
+.result-highlight .label{font-size:13px;opacity:.85;margin-bottom:6px}
+.result-highlight .amount{font-size:36px;font-weight:700;letter-spacing:1px}
+.result-highlight .amount .unit{font-size:16px;font-weight:400;margin-left:4px}
+.result-highlight .sub{font-size:12px;opacity:.75;margin-top:8px}
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.result-item{background:#fff;border-radius:10px;padding:16px 14px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.result-item .label{font-size:12px;color:#999;margin-bottom:4px}
+.result-item .value{font-size:20px;font-weight:600;color:#1a1a2e}
+.result-item .value .small{font-size:13px;font-weight:400;color:#666}
+.result-item .change{font-size:12px;margin-top:4px}
+.result-item .change.down{color:#0f6e56}
+.result-item .change.up{color:#d85a30}
+.compare-table{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.04)}
+.compare-table h3{font-size:15px;font-weight:600;margin-bottom:14px;color:#1a1a2e}
+.compare-table table{width:100%;border-collapse:collapse}
+.compare-table th{font-size:12px;color:#999;font-weight:400;text-align:left;padding:10px 0;border-bottom:2px solid #f0f1f3}
+.compare-table td{font-size:14px;padding:10px 0;border-bottom:1px solid #f5f6f8}
+.compare-table td:not(:first-child){text-align:right;font-weight:500}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table .highlight-row td{color:#0f6e56;font-weight:600}
+.section-title{font-size:16px;font-weight:600;margin:24px 0 12px;padding-left:10px;border-left:3px solid #2d5a87}
+.seo-content{background:#fff;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 1px 6px rgba(0,0,0,.04);font-size:14px;color:#555;line-height:1.8}
+.seo-content h3{font-size:15px;font-weight:600;color:#1a1a2e;margin:14px 0 8px}
+.seo-content h3:first-child{margin-top:0}
+.seo-content p{margin-bottom:10px}
+.seo-content ul{padding-left:18px;margin-bottom:10px}
+.seo-content li{margin-bottom:6px}
+.faq-item{border-bottom:1px solid #f0f1f3;padding:12px 0}
+.faq-item:last-child{border-bottom:none}
+.faq-item .q{font-weight:500;color:#1a1a2e;margin-bottom:4px;font-size:14px}
+.faq-item .a{color:#666;font-size:13px}
+footer{text-align:center;padding:24px 0;color:#999;font-size:12px}
+.disclaimer{background:#fff7e6;border:1px solid #ffe0a0;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:12px;color:#b8860b;line-height:1.6}
+@media(max-width:480px){
+.container{padding:0 12px}
+header h1{font-size:19px}
+.calc-card{padding:18px 14px}
+.form-group input,.form-group select{font-size:15px}
+.result-highlight .amount{font-size:30px}
+.result-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+<div class="container">
+<a href="index.html" class="active">🏠 房贷计算器</a>
+<a href="tax-calculator.html">💰 个税计算器</a>
+</div>
+</nav>
+
+<header>
+<div class="container">
+<h1>提前还贷计算器</h1>
+<p>输入贷款信息，立即算出提前还款能省多少利息</p>
+</div>
+</header>
+
+<div class="container">
+
+<div class="ad-slot" style="margin-top:16px">广告位（728x90 或 移动端横幅）</div>
+
+<div class="calc-card">
+<div class="form-group">
+<label>还款方式</label>
+<div class="radio-group">
+<label><input type="radio" name="method" value="equal_payment" checked><span>等额本息</span></label>
+<label><input type="radio" name="method" value="equal_principal"><span>等额本金</span></label>
+</div>
+</div>
+
+<div class="form-group">
+<label>贷款总额 <span class="hint">万元</span></label>
+<input type="number" id="loanAmount" value="100" min="1" step="1" placeholder="如 100">
+</div>
+
+<div class="form-group">
+<label>贷款年限 <span class="hint">年</span></label>
+<input type="number" id="loanYears" value="30" min="1" max="50" step="1" placeholder="如 30">
+</div>
+
+<div class="form-group">
+<label>贷款年利率 <span class="hint">%</span></label>
+<input type="number" id="loanRate" value="4.2" min="0.01" step="0.01" placeholder="如 4.2">
+<div class="rate-presets">
+<button type="button" data-rate="3.85">3.85% 首套</button>
+<button type="button" data-rate="4.2" class="active">4.20%</button>
+<button type="button" data-rate="4.65">4.65% 二套</button>
+<button type="button" data-rate="5.88">5.88% 旧利率</button>
+</div>
+</div>
+
+<div class="form-group">
+<label>已还月数 <span class="hint">月</span></label>
+<input type="number" id="paidMonths" value="24" min="0" step="1" placeholder="如 24">
+</div>
+
+<div class="form-group">
+<label>提前还款金额 <span class="hint">万元</span></label>
+<input type="number" id="prepayAmount" value="30" min="1" step="1" placeholder="如 30">
+</div>
+
+<div class="form-group">
+<label>提前还款后选择</label>
+<div class="radio-group">
+<label><input type="radio" name="prepayType" value="shorten" checked><span>缩短年限，月供不变</span></label>
+<label><input type="radio" name="prepayType" value="reduce"><span>减少月供，期限不变</span></label>
+</div>
+</div>
+
+<button class="btn-calc" onclick="calculate()">立 即 计 算</button>
+</div>
+
+<div class="results" id="results">
+
+<div class="result-highlight" id="savingHighlight">
+<div class="label">提前还款可节省利息</div>
+<div class="amount"><span id="savedInterest">0</span><span class="unit">万元</span></div>
+<div class="sub" id="savingDetail"></div>
+</div>
+
+<div class="result-grid" id="resultGrid"></div>
+
+<div class="compare-table">
+<h3>还款方案对比</h3>
+<table>
+<thead>
+<tr><th>项目</th><th>原方案</th><th>提前还款后</th></tr>
+</thead>
+<tbody id="compareBody"></tbody>
+</table>
+</div>
+
+<div class="ad-slot">广告位（内容流原生广告）</div>
+
+</div>
+
+<div class="disclaimer">
+本计算结果仅供参考，实际利息和还款金额以贷款银行计算为准。利率可能因政策调整而变化，建议提前还款前咨询您的贷款银行。
+</div>
+
+<div class="section-title">提前还贷常见问题</div>
+<div class="seo-content">
+<div class="faq-item">
+<div class="q">提前还贷一定划算吗？</div>
+<div class="a">不一定。如果你的贷款利率较高（如5%以上），提前还贷通常比较划算。如果你的利率已经很低（如3.5%以下），且你有收益率更高的投资渠道，可能不急于提前还款。另外，等额本息还款已过半期时，提前还款的省息效果会减弱。</div>
+</div>
+<div class="faq-item">
+<div class="q">等额本息和等额本金哪个提前还款更划算？</div>
+<div class="a">两种方式提前还款都能省利息，但等额本金由于前期还的本金更多，同样的时间点提前还款，剩余本金更少，因此总利息也更少。不过等额本金前期月供压力更大，需根据自身经济状况选择。</div>
+</div>
+<div class="faq-item">
+<div class="q">提前还款选择缩短年限还是减少月供？</div>
+<div class="a">如果月供压力不大，建议选择"缩短年限，月供不变"，这种方式省下的利息更多。如果希望减轻每月还款压力，选择"减少月供"更合适，但总省息效果会少一些。</div>
+</div>
+<div class="faq-item">
+<div class="q">提前还款有违约金吗？</div>
+<div class="a">部分银行对贷款满一定期限（通常1-3年）内的提前还款收取违约金，一般为提前还款金额的1%-3%或几个月利息。大部分银行满3年后提前还款不收违约金，具体以贷款合同约定为准。</div>
+</div>
+<div class="faq-item">
+<div class="q">什么时候提前还款最划算？</div>
+<div class="a">等额本息还款的前三分之一期限内提前还款最划算，此时剩余本金多，节省的利息最显著。等额本金还款的前二分之一期限内提前还款效果较好。越往后提前还款，省息效果越弱。</div>
+</div>
+</div>
+
+<div class="section-title">提前还贷相关知识</div>
+<div class="seo-content">
+<h3>什么是提前还贷？</h3>
+<p>提前还贷是指借款人在按期偿还房贷的过程中，提前偿还部分或全部贷款本金的行为。提前还款可以减少剩余本金，从而减少后续需要支付的利息总额。根据还款方式不同（等额本息/等额本金），提前还款后可以选择缩短还款年限或减少每月还款额。</p>
+
+<h3>提前还款的两种处理方式</h3>
+<ul>
+<li><strong>缩短年限，月供不变</strong>：保持每月还款金额不变，缩短还款总期限。这种方式节省的利息最多，适合月供压力不大的借款人。</li>
+<li><strong>减少月供，期限不变</strong>：保持还款总期限不变，降低每月还款金额。这种方式节省利息较少，但可以减轻每月的还款压力。</li>
+</ul>
+
+<h3>2024-2025年房贷利率参考</h3>
+<p>随着LPR下调，首套房贷利率已降至3.85%左右（部分城市更低），二套房贷利率约4.25%-4.65%。如果你是在高利率时期（如5%以上）办理的房贷，提前还款的性价比相对较高。如果当前利率已经较低，可以综合考虑投资收益率再做决定。</p>
+
+<h3>提前还贷流程</h3>
+<ul>
+<li>1. 查看贷款合同中关于提前还款的条款，确认是否有违约金</li>
+<li>2. 致电或前往贷款银行网点预约提前还款</li>
+<li>3. 部分银行支持手机银行APP在线申请提前还款</li>
+<li>4. 确认还款金额和扣款日期，确保账户余额充足</li>
+<li>5. 还款完成后，确认新的还款计划（月供或期限变化）</li>
+<li>6. 如需调整还款方式，与银行沟通办理</li>
+</ul>
+</div>
+
+<div class="section-title">LPR利率解读与房贷利率趋势</div>
+<div class="seo-content">
+<h3>什么是LPR？对你的房贷有什么影响？</h3>
+<p>LPR（贷款市场报价利率）是由银行报价形成的贷款基准利率，目前房贷利率以LPR为定价基准。2025年5年期以上LPR已降至3.6%左右，首套房贷利率最低可至3.85%（部分城市更低），二套房贷利率约4.25%-4.65%。如果你的房贷利率还是5%以上，说明可能是固定利率或早期办理的高利率贷款，建议关注是否可以转换为LPR浮动利率。</p>
+
+<h3>LPR浮动利率 vs 固定利率怎么选？</h3>
+<p>2020年起，房贷利率可选择LPR浮动利率或固定利率。选择LPR浮动利率，每年1月1日根据最新LPR调整；选择固定利率，整个还款期利率不变。在利率下行周期（如2023-2025年），LPR浮动利率更划算，因为利率下降时月供会自动减少。如果你在2020年选择了固定利率，可以考虑咨询银行是否还能转换。</p>
+
+<h3>2025年各城市首套房贷利率一览</h3>
+<ul>
+<li>北京：3.85%（首套）/ 4.25%（二套）</li>
+<li>上海：3.85%（首套）/ 4.25%（二套）</li>
+<li>广州：3.85%（首套）/ 4.25%（二套）</li>
+<li>深圳：3.85%（首套）/ 4.25%（二套）</li>
+<li>杭州、南京、成都等二线城市：3.85%起（首套）</li>
+<li>部分三四线城市：最低3.45%-3.85%（首套）</li>
+</ul>
+<p>注：以上利率仅供参考，各银行执行利率可能略有差异，具体以贷款银行实际审批为准。</p>
+</div>
+
+<div class="section-title">各银行提前还贷政策对比</div>
+<div class="seo-content">
+<h3>主要银行提前还贷政策一览</h3>
+<table style="width:100%;border-collapse:collapse;font-size:13px;margin:10px 0">
+<tr style="background:#1a3a5c;color:#fff">
+<th style="padding:8px;border:1px solid #e0e0e6;text-align:left">银行</th>
+<th style="padding:8px;border:1px solid #e0e0e6;text-align:left">违约金规定</th>
+<th style="padding:8px;border:1px solid #e0e0e6;text-align:left">最低还款额</th>
+<th style="padding:8px;border:1px solid #e0e0e6;text-align:left">申请方式</th>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">工商银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满1年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">手机银行/网点</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">建设银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满1年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">手机银行/网点</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">中国银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满1年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">手机银行/网点</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">农业银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满1年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">手机银行/网点</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">招商银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满2年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">手机银行</td>
+</tr>
+<tr>
+<td style="padding:8px;border:1px solid #e0e0e6">交通银行</td>
+<td style="padding:8px;border:1px solid #e0e0e6">满3年免违约金</td>
+<td style="padding:8px;border:1px solid #e0e0e6">1万元起</td>
+<td style="padding:8px;border:1px solid #e0e0e6">网点预约</td>
+</tr>
+</table>
+<p>注：以上信息仅供参考，具体政策以各银行当地分行实际规定为准。建议提前致电贷款银行客服确认。</p>
+
+<h3>提前还贷申请流程（2025最新）</h3>
+<ol>
+<li><strong>查看贷款合同</strong>：确认提前还款条款，是否有违约金、最低还款额要求</li>
+<li><strong>预约申请</strong>：通过手机银行APP或致电客服预约，部分银行需到网点排队</li>
+<li><strong>选择还款方式</strong>：部分提前还款 or 一次性还清；缩短年限 or 减少月供</li>
+<li><strong>等待审批</strong>：一般1-2周，部分银行排队较长可能需1-3个月</li>
+<li><strong>确认扣款</strong>：审批通过后，银行会通知扣款日期，确保账户余额充足</li>
+<li><strong>查看新还款计划</strong>：扣款完成后，确认新的月供金额或还款期限</li>
+</ol>
+</div>
+
+<div class="section-title">提前还贷最佳时机分析</div>
+<div class="seo-content">
+<h3>什么时候提前还贷最划算？</h3>
+<p>提前还贷的省息效果与还款进度密切相关。核心原则是：越早还，省的利息越多。因为房贷利息是按剩余本金计算的，剩余本金越多，提前还掉一部分后省的利息就越多。</p>
+
+<h3>等额本息的最佳还款时机</h3>
+<p>等额本息还款方式下，前期月供中利息占比较高（可能达60%-70%），本金占比较低。在还款期的前三分之一（如30年贷的前10年）提前还款，省息效果最显著。过了还款期一半后，大部分利息已经还完，此时提前还款省息效果大打折扣。</p>
+<p><strong>举个例子</strong>：100万贷30年利率4.2%，第2年提前还30万能省约37万利息；第15年同样还30万只能省约15万利息；第25年还30万只能省不到3万利息。</p>
+
+<h3>等额本金的最佳还款时机</h3>
+<p>等额本金每月还的本金固定，利息逐月递减。在还款期前二分之一内提前还款效果较好。由于等额本金总利息本来就比等额本息少，提前还的紧迫性相对低一些，但早还依然比晚还省。</p>
+
+<h3>这些情况建议暂缓提前还贷</h3>
+<ul>
+<li><strong>利率已经很低（3.5%以下）</strong>：如果你的理财收益率能超过房贷利率，不必急着还</li>
+<li><strong>还款已过半</strong>：等额本息过半后利息已还大部分，提前还省息有限</li>
+<li><strong>手头现金不宽裕</strong>：至少留6个月生活费应急，别把积蓄全压在房子上</li>
+<li><strong>有违约金且金额较大</strong>：算一下违约金和省的利息，如果违约金占省息的30%以上不划算</li>
+<li><strong>计划近期卖房</strong>：卖房时贷款会一次性结清，提前还就没必要了</li>
+</ul>
+
+<h3>提前还贷 vs 投资理财，怎么选？</h3>
+<p>这是一个经典的理财决策问题。核心逻辑很简单：比较你的房贷利率和投资收益率。</p>
+<ul>
+<li>房贷利率 5%以上 + 投资收益率不到5% → <strong>提前还贷更划算</strong></li>
+<li>房贷利率 4%左右 + 投资收益率6%以上 → <strong>投资更划算</strong>，不必急着还</li>
+<li>房贷利率 3.5%以下 + 有稳定投资渠道 → <strong>可以不还</strong>，让钱生钱</li>
+<li>没有稳定投资渠道 + 怕风险 → <strong>提前还贷</strong>，相当于锁定无风险收益</li>
+</ul>
+<p>注意：投资收益率要扣税后计算，且要考虑风险。房贷利率是"确定的成本"，投资收益是"不确定的预期"，保守起见投资收益率要打折扣。</p>
+</div>
+
+<div class="ad-slot">广告位（底部横幅）</div>
+
+<!-- ====== AdSense 审核必需页面：关于我们 / 隐私政策 / 联系方式 ====== -->
+
+<div class="section-title">关于本站</div>
+<div class="seo-content">
+<h3>关于提前还贷计算器</h3>
+<p>本站是一个免费的在线房贷提前还贷计算工具，旨在帮助房贷借款人快速、准确地计算提前还款后能节省多少利息。我们提供等额本息和等额本金两种还款方式的计算，支持"缩短年限"和"减少月供"两种提前还款方案的对比分析。</p>
+<p>本计算器采用标准银行贷款计算公式，所有计算在您的浏览器本地完成，无需上传任何个人信息，安全可靠。</p>
+
+<h3>我们的服务</h3>
+<ul>
+<li>提前还贷利息节省计算</li>
+<li>等额本息/等额本金还款方式对比</li>
+<li>缩短年限与减少月供方案对比</li>
+<li>房贷利率参考与提前还贷知识科普</li>
+</ul>
+
+<h3>联系我们</h3>
+<p>如有问题或建议，欢迎通过以下方式联系我们：</p>
+<ul>
+<li>邮箱：contact@yourdomain.com（请替换为你的邮箱）</li>
+<li>本站不收集任何用户个人信息，所有计算均在本地浏览器完成</li>
+</ul>
+</div>
+
+<div class="section-title">隐私政策</div>
+<div class="seo-content">
+<h3>信息收集与使用</h3>
+<p>本网站（提前还贷计算器）尊重并保护用户的隐私。本站为纯前端工具网站，所有计算均在用户本地浏览器中完成，我们不收集、存储或传输您输入的任何贷款信息（包括贷款金额、利率、已还月数等）。</p>
+
+<h3>第三方广告</h3>
+<p>本网站可能展示来自第三方广告服务商（如 Google AdSense）的广告。这些广告服务商可能使用 Cookie 和类似技术来提供与您兴趣相关的广告。您可以通过浏览器设置管理或禁用 Cookie。</p>
+<p>Google AdSense 隐私政策详情请访问：<a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 广告隐私政策</a></p>
+
+<h3>Cookie 使用</h3>
+<p>本站使用的 Cookie 主要包括：</p>
+<ul>
+<li>广告 Cookie：用于展示与您相关的广告内容（由第三方广告服务商设置）</li>
+<li>本站不设置任何追踪用户行为的 Cookie</li>
+</ul>
+<p>您可以在浏览器设置中清除或禁用 Cookie，但这可能影响广告展示效果。</p>
+
+<h3>免责声明</h3>
+<p>本站提供的计算结果仅供参考，不构成任何财务建议。实际贷款利息、还款金额以贷款银行的计算为准。建议在做出提前还款决策前，咨询您的贷款银行或专业财务顾问。</p>
+
+<h3>隐私政策更新</h3>
+<p>本隐私政策可能不时更新。更新后的政策将在本页面发布，请定期查看以了解最新内容。</p>
+</div>
+
+<!-- ====== AdSense 审核必需页面结束 ====== -->
+
+<footer>
+<p>提前还贷计算器 &copy; 2025 | 本站计算结果仅供参考</p>
+<p>数据基于当前输入信息估算，实际以银行计算为准</p>
+<p style="margin-top:8px"><a href="#" style="color:#999">关于我们</a> | <a href="#" style="color:#999">隐私政策</a> | <a href="mailto:contact@yourdomain.com" style="color:#999">联系我们</a></p>
+<p style="margin-top:8px"><a href="https://beian.miit.gov.cn" target="_blank" style="color:#999;">你的备案号</a></p>
+</footer>
+
+</div>
+
+<script>
+function fmt(n){
+  if(isNaN(n)||!isFinite(n))return '0.00';
+  return n.toFixed(2);
+}
+function fmtMoney(n){
+  return fmt(n/10000);
+}
+
+function calcEqualPayment(P,annualRate,years){
+  var r=annualRate/100/12;
+  var n=years*12;
+  var M;
+  if(r===0){M=P/n;}
+  else{M=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);}
+  var totalPayment=M*n;
+  var totalInterest=totalPayment-P;
+  return{monthlyPayment:M,totalPayment:totalPayment,totalInterest:totalInterest,totalMonths:n};
+}
+
+function getRemainingPrincipalEqual(P,annualRate,years,paidMonths){
+  var r=annualRate/100/12;
+  var n=years*12;
+  if(r===0){return P-(P/n)*paidMonths;}
+  var M=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var remaining=P*Math.pow(1+r,paidMonths)-M*(Math.pow(1+r,paidMonths)-1)/r;
+  return Math.max(0,remaining);
+}
+
+function calcEqualPrincipal(P,annualRate,years){
+  var r=annualRate/100/12;
+  var n=years*12;
+  var monthlyPrincipal=P/n;
+  var firstPayment=monthlyPrincipal+P*r;
+  var lastPayment=monthlyPrincipal+monthlyPrincipal*r;
+  var totalInterest=P*r*(n+1)/2;
+  var totalPayment=P+totalInterest;
+  return{monthlyPrincipal:monthlyPrincipal,firstPayment:firstPayment,lastPayment:lastPayment,totalPayment:totalPayment,totalInterest:totalInterest,totalMonths:n};
+}
+
+function getRemainingPrincipalEqualPrincipal(P,annualRate,years,paidMonths){
+  var n=years*12;
+  var monthlyPrincipal=P/n;
+  return Math.max(0,P-monthlyPrincipal*paidMonths);
+}
+
+function getEqualPrincipalInterestPaid(P,annualRate,years,paidMonths){
+  var r=annualRate/100/12;
+  var n=years*12;
+  var monthlyPrincipal=P/n;
+  var totalInterest=0;
+  for(var i=0;i<paidMonths;i++){
+    var remaining=P-i*monthlyPrincipal;
+    totalInterest+=remaining*r;
+  }
+  return totalInterest;
+}
+
+function getEqualPaymentInterestPaid(P,annualRate,years,paidMonths){
+  var r=annualRate/100/12;
+  var n=years*12;
+  var M=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);
+  var totalInterest=0;
+  var remaining=P;
+  for(var i=0;i<paidMonths;i++){
+    var interest=remaining*r;
+    var principal=M-interest;
+    remaining-=principal;
+    totalInterest+=interest;
+  }
+  return totalInterest;
+}
+
+function calculate(){
+  var P=parseFloat(document.getElementById('loanAmount').value)*10000;
+  var years=parseInt(document.getElementById('loanYears').value);
+  var annualRate=parseFloat(document.getElementById('loanRate').value);
+  var paidMonths=parseInt(document.getElementById('paidMonths').value);
+  var prepayAmount=parseFloat(document.getElementById('prepayAmount').value)*10000;
+  var method=document.querySelector('input[name="method"]:checked').value;
+  var prepayType=document.querySelector('input[name="prepayType"]:checked').value;
+
+  if(!P||P<=0){alert('请输入贷款总额');return;}
+  if(!years||years<=0){alert('请输入贷款年限');return;}
+  if(!annualRate||annualRate<=0){alert('请输入贷款利率');return;}
+  if(isNaN(paidMonths)||paidMonths<0){alert('请输入已还月数');return;}
+  if(paidMonths>=years*12){alert('已还月数不能超过贷款总月数');return;}
+  if(!prepayAmount||prepayAmount<=0){alert('请输入提前还款金额');return;}
+
+  var totalMonths=years*12;
+  var remainingMonths=totalMonths-paidMonths;
+
+  if(method==='equal_payment'){
+    var orig=calcEqualPayment(P,annualRate,years);
+    var remainingPrincipal=getRemainingPrincipalEqual(P,annualRate,years,paidMonths);
+    var alreadyPaidInterest=getEqualPaymentInterestPaid(P,annualRate,years,paidMonths);
+
+    if(prepayAmount>=remainingPrincipal){
+      alert('提前还款金额不能超过剩余本金('+fmt(remainingPrincipal/10000)+'万元)');return;
+    }
+
+    var newPrincipal=remainingPrincipal-prepayAmount;
+    var r=annualRate/100/12;
+    var M=orig.monthlyPayment;
+
+    var newTotalInterest,newMonthlyPayment,newTotalMonths,savedInterest;
+
+    if(prepayType==='shorten'){
+      newMonthlyPayment=M;
+      if(r>0){
+        var ratio=M/(M-newPrincipal*r);
+        if(ratio<=0||!isFinite(ratio)){
+          alert('计算异常，请检查输入');return;
+        }
+        newTotalMonths=Math.ceil(Math.log(ratio)/Math.log(1+r));
+      }else{
+        newTotalMonths=Math.ceil(newPrincipal/M);
+      }
+      newTotalInterest=M*newTotalMonths-newPrincipal;
+      var futureInterestOriginal=M*remainingMonths-remainingPrincipal;
+      var futureInterestNew=newTotalInterest;
+      savedInterest=futureInterestOriginal-futureInterestNew;
+    }else{
+      newTotalMonths=remainingMonths;
+      if(r>0){
+        newMonthlyPayment=newPrincipal*r*Math.pow(1+r,remainingMonths)/(Math.pow(1+r,remainingMonths)-1);
+      }else{
+        newMonthlyPayment=newPrincipal/remainingMonths;
+      }
+      newTotalInterest=newMonthlyPayment*remainingMonths-newPrincipal;
+      var futureInterestOriginal2=M*remainingMonths-remainingPrincipal;
+      savedInterest=futureInterestOriginal2-newTotalInterest;
+    }
+
+    showResults({
+      method:'等额本息',
+      savedInterest:savedInterest,
+      orig:{
+        monthlyPayment:M,
+        totalInterest:orig.totalInterest,
+        totalMonths:totalMonths,
+        remainingPrincipal:remainingPrincipal
+      },
+      newPlan:{
+        monthlyPayment:newMonthlyPayment,
+        totalInterest:newTotalInterest,
+        totalMonths:newTotalMonths,
+        remainingPrincipal:newPrincipal
+      },
+      prepayType:prepayType,
+      alreadyPaidInterest:alreadyPaidInterest,
+      totalOrigInterest:orig.totalInterest
+    });
+
+  }else{
+    var orig2=calcEqualPrincipal(P,annualRate,years);
+    var remainingPrincipal2=getRemainingPrincipalEqualPrincipal(P,annualRate,years,paidMonths);
+    var alreadyPaidInterest2=getEqualPrincipalInterestPaid(P,annualRate,years,paidMonths);
+
+    if(prepayAmount>=remainingPrincipal2){
+      alert('提前还款金额不能超过剩余本金('+fmt(remainingPrincipal2/10000)+'万元)');return;
+    }
+
+    var newPrincipal2=remainingPrincipal2-prepayAmount;
+    var monthlyPrincipalOrig=P/totalMonths;
+    var r2=annualRate/100/12;
+
+    var newTotalInterest2,newMonthlyPrincipal2,newFirstPayment2,newTotalMonths2,savedInterest2;
+
+    if(prepayType==='shorten'){
+      newMonthlyPrincipal2=monthlyPrincipalOrig;
+      newTotalMonths2=Math.ceil(newPrincipal2/newMonthlyPrincipal2);
+      var ti=0;
+      var rp=newPrincipal2;
+      for(var i=0;i<newTotalMonths2;i++){
+        ti+=rp*r2;
+        rp-=newMonthlyPrincipal2;
+      }
+      newTotalInterest2=ti;
+      newFirstPayment2=newMonthlyPrincipal2+newPrincipal2*r2;
+
+      var futureInterestOrig2=0;
+      var rp2=remainingPrincipal2;
+      for(var j=0;j<remainingMonths;j++){
+        futureInterestOrig2+=rp2*r2;
+        rp2-=monthlyPrincipalOrig;
+      }
+      savedInterest2=futureInterestOrig2-newTotalInterest2;
+    }else{
+      newTotalMonths2=remainingMonths;
+      newMonthlyPrincipal2=newPrincipal2/remainingMonths;
+      var ti2=0;
+      var rp3=newPrincipal2;
+      for(var k=0;k<remainingMonths;k++){
+        ti2+=rp3*r2;
+        rp3-=newMonthlyPrincipal2;
+      }
+      newTotalInterest2=ti2;
+      newFirstPayment2=newMonthlyPrincipal2+newPrincipal2*r2;
+
+      var futureInterestOrig3=0;
+      var rp4=remainingPrincipal2;
+      for(var m=0;m<remainingMonths;m++){
+        futureInterestOrig3+=rp4*r2;
+        rp4-=monthlyPrincipalOrig;
+      }
+      savedInterest2=futureInterestOrig3-newTotalInterest2;
+    }
+
+    showResults({
+      method:'等额本金',
+      savedInterest:savedInterest2,
+      orig:{
+        monthlyPayment:orig2.firstPayment,
+        monthlyPrincipal:monthlyPrincipalOrig,
+        totalInterest:orig2.totalInterest,
+        totalMonths:totalMonths,
+        remainingPrincipal:remainingPrincipal2
+      },
+      newPlan:{
+        monthlyPayment:newFirstPayment2,
+        monthlyPrincipal:newMonthlyPrincipal2,
+        totalInterest:newTotalInterest2,
+        totalMonths:newTotalMonths2,
+        remainingPrincipal:newPrincipal2
+      },
+      prepayType:prepayType,
+      alreadyPaidInterest:alreadyPaidInterest2,
+      totalOrigInterest:orig2.totalInterest,
+      isPrincipal:true
+    });
+  }
+}
+
+function showResults(data){
+  document.getElementById('results').style.display='block';
+  document.getElementById('savedInterest').textContent=fmt(data.savedInterest/10000);
+
+  var typeText=data.prepayType==='shorten'?'缩短年限':'减少月供';
+  document.getElementById('savingDetail').textContent=
+    '还款方式：'+data.method+' · '+typeText+' · 提前还款'+fmt(data.newPlan.remainingPrincipal>0?'':'')+'';
+
+  var grid=document.getElementById('resultGrid');
+  var savedMonths=data.orig.totalMonths-(data.paidMonths||0)-data.newPlan.totalMonths;
+  if(data.prepayType==='shorten'&&savedMonths>0){
+    var savedYears=Math.floor(savedMonths/12);
+    var extraMonths=savedMonths%12;
+    var timeStr=savedYears>0?savedYears+'年'+(extraMonths>0?extraMonths+'个月':''):'0年'+extraMonths+'个月';
+
+    grid.innerHTML=
+      '<div class="result-item"><div class="label">原剩余还款期限</div><div class="value">'+(data.orig.totalMonths-(data.paidMonths||0))+'<span class="small"> 个月</span></div></div>'+
+      '<div class="result-item"><div class="label">提前还款后期限</div><div class="value">'+data.newPlan.totalMonths+'<span class="small"> 个月</span></div><div class="change down">缩短 '+timeStr+'</div></div>'+
+      '<div class="result-item"><div class="label">每月还款</div><div class="value">'+fmt(data.orig.monthlyPayment)+'<span class="small"> 元</span></div></div>'+
+      '<div class="result-item"><div class="label">提前还款金额</div><div class="value">'+fmt((data.orig.remainingPrincipal-data.newPlan.remainingPrincipal)/10000)+'<span class="small"> 万元</span></div></div>';
+  }else{
+    var oldPayment=data.orig.monthlyPayment;
+    var newPayment=data.newPlan.monthlyPayment;
+    var diff=oldPayment-newPayment;
+
+    grid.innerHTML=
+      '<div class="result-item"><div class="label">原每月还款</div><div class="value">'+fmt(oldPayment)+'<span class="small"> 元</span></div></div>'+
+      '<div class="result-item"><div class="label">提前还款后月供</div><div class="value">'+fmt(newPayment)+'<span class="small"> 元</span></div><div class="change down">每月少还 '+fmt(diff)+' 元</div></div>'+
+      '<div class="result-item"><div class="label">剩余还款期</div><div class="value">'+(data.orig.totalMonths-(data.paidMonths||0))+'<span class="small"> 个月</span></div></div>'+
+      '<div class="result-item"><div class="label">提前还款金额</div><div class="value">'+fmt((data.orig.remainingPrincipal-data.newPlan.remainingPrincipal)/10000)+'<span class="small"> 万元</span></div></div>';
+  }
+
+  var totalAfterPrepay=data.alreadyPaidInterest+data.newPlan.totalInterest;
+  var compareBody=document.getElementById('compareBody');
+  compareBody.innerHTML=
+    '<tr><td>还款方式</td><td>'+data.method+'</td><td>'+data.method+'</td></tr>'+
+    '<tr><td>贷款总额</td><td>'+fmt((data.orig.remainingPrincipal+data.prepayAmount||0)/10000)+'万元</td><td>'+fmt((data.orig.remainingPrincipal+data.prepayAmount||0)/10000)+'万元</td></tr>'+
+    '<tr><td>总利息</td><td>'+fmt(data.totalOrigInterest/10000)+'万元</td><td>'+fmt(totalAfterPrepay/10000)+'万元</td></tr>'+
+    '<tr class="highlight-row"><td>节省利息</td><td>-</td><td>'+fmt(data.savedInterest/10000)+'万元</td></tr>'+
+    (data.prepayType==='shorten'?
+      '<tr><td>还款总月数</td><td>'+data.orig.totalMonths+'个月</td><td>'+(data.paidMonths+data.newPlan.totalMonths)+'个月</td></tr>'+
+      '<tr><td>每月还款</td><td>'+fmt(data.orig.monthlyPayment)+'元</td><td>'+fmt(data.newPlan.monthlyPayment)+'元</td></tr>'
+      :
+      '<tr><td>还款总月数</td><td>'+data.orig.totalMonths+'个月</td><td>'+data.orig.totalMonths+'个月</td></tr>'+
+      '<tr><td>每月还款(首月)</td><td>'+fmt(data.orig.monthlyPayment)+'元</td><td>'+fmt(data.newPlan.monthlyPayment)+'元</td></tr>'
+    )+
+    '<tr><td>已还月数</td><td colspan="2" style="text-align:right">'+data.paidMonths+'个月</td></tr>';
+
+  document.getElementById('results').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.querySelectorAll('.rate-presets button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.rate-presets button').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById('loanRate').value=btn.dataset.rate;
+  });
+});
+
+document.getElementById('loanRate').addEventListener('input',function(){
+  document.querySelectorAll('.rate-presets button').forEach(function(b){b.classList.remove('active');});
+});
+
+calculate();
+</script>
+</body>
+</html>
